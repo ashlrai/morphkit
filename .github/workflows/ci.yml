@@ -6,9 +6,10 @@ on:
     branches: [main]
 
 concurrency:
-  # Only PR revisions share a group; main pushes never replace pending runs.
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Only first attempts of PR revisions share a group. Reruns use their
+  # run ID, so retrying an old revision cannot cancel the current check.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.run_attempt == '1' && format('pr-primary-v2-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
 
 jobs:
   verify:

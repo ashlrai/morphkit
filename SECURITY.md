@@ -13,7 +13,8 @@ Only the latest release receives security updates. We recommend always using the
 
 If you discover a security vulnerability in Morphkit, please report it responsibly.
 
-**Email:** security@morphkit.dev
+[Report a vulnerability privately on GitHub](https://github.com/ashlrai/morphkit/security/advisories/new).
+If you cannot use GitHub, email [mason@ashlr.ai](mailto:mason@ashlr.ai).
 
 **What to include:**
 - Description of the vulnerability
